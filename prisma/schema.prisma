@@ -1,0 +1,45 @@
+// Prisma schema for the Bookmark Manager API.
+//
+// Two models: Folder and Bookmark.
+// - A Folder can contain many Bookmarks.
+// - A Bookmark optionally belongs to a Folder (folderId is nullable so a
+//   bookmark can exist "unfiled", and so deleting a folder doesn't force
+//   deleting the bookmarks inside it — see onDelete: SetNull below).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Folder {
+  id        String     @id @default(cuid())
+  name      String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  bookmarks Bookmark[]
+
+  @@index([name])
+  @@map("folders")
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  title     String
+  url       String
+  tags      String[] @default([])
+  folderId  String?
+  folder    Folder?  @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Supports cursor pagination ordered by (createdAt desc, id desc)
+  // and the folder-scoped lookups used by Folder.bookmarks.
+  @@index([createdAt, id])
+  @@index([folderId, createdAt, id])
+  @@index([title])
+  @@map("bookmarks")
+}
