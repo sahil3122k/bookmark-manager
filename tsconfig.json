@@ -15,5 +15,5 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src", "tests", "prisma/seed.ts"]
+  "include": ["src", "tests", "prisma/sample.ts"]
 }
