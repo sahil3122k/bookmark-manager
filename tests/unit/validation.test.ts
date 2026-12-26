@@ -114,3 +114,10 @@ describe("validatePaginationArgs", () => {
     expect(() => validatePaginationArgs(101)).toThrow(ValidationError);
   });
 });
+
+describe("validateUpdateBookmarkInput URL length", () => {
+  it("rejects a URL longer than 2048 characters", () => {
+    const url = `https://example.com/${"a".repeat(2048)}`;
+    expect(() => validateUpdateBookmarkInput({ url })).toThrow("Invalid bookmark input.");
+  });
+});

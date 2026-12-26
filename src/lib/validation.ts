@@ -156,6 +156,8 @@ export function validateUpdateBookmarkInput(input: {
   if (input.url !== undefined) {
     if (typeof input.url !== "string" || input.url.trim().length === 0) {
       v.fail("url", "URL cannot be empty.");
+    } else if (input.url.trim().length > MAX_URL_LENGTH) {
+      v.fail("url", `URL must be at most ${MAX_URL_LENGTH} characters.`);
     } else if (!isValidUrl(input.url.trim())) {
       v.fail("url", "URL must be a valid http(s) URL, e.g. https://example.com.");
     } else {
